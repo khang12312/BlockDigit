@@ -1,0 +1,497 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;700&display=swap');
+
+@layer base {
+  :root {
+    /* Light Mode Colors (default) */
+    --color-primary-50: 239 246 255;
+    --color-primary-100: 219 234 254;
+    --color-primary-200: 191 219 254;
+    --color-primary-300: 147 197 253;
+    --color-primary-400: 96 165 250;
+    --color-primary-500: 59 130 246;
+    --color-primary-600: 37 99 235;
+    --color-primary-700: 29 78 216;
+    --color-primary-800: 30 64 175;
+    --color-primary-900: 30 58 138;
+    
+    --color-secondary-50: 249 250 251;
+    --color-secondary-100: 243 244 246;
+    --color-secondary-200: 229 231 235;
+    --color-secondary-300: 209 213 219;
+    --color-secondary-400: 156 163 175;
+    --color-secondary-500: 107 114 128;
+    --color-secondary-600: 75 85 99;
+    --color-secondary-700: 55 65 81;
+    --color-secondary-800: 31 41 55;
+    --color-secondary-900: 17 24 39;
+    
+    --bg-primary: 255 255 255;
+    --bg-secondary: 249 250 251;
+    --text-primary: 17 24 39;
+    --text-secondary: 75 85 99;
+    --border-color: 229 231 235;
+  }
+
+  .dark {
+    /* Trust Wallet Dark Theme (default) */
+    --color-primary-50: 51 117 187;
+    --color-primary-100: 51 117 187;
+    --color-primary-200: 51 117 187;
+    --color-primary-300: 51 117 187;
+    --color-primary-400: 51 117 187;
+    --color-primary-500: 51 117 187;
+    --color-primary-600: 41 94 150;
+    --color-primary-700: 31 71 112;
+    --color-primary-800: 20 47 75;
+    --color-primary-900: 10 24 37;
+    
+    --color-secondary-50: 26 35 50;
+    --color-secondary-100: 31 42 61;
+    --color-secondary-200: 36 49 72;
+    --color-secondary-300: 41 56 83;
+    --color-secondary-400: 46 63 94;
+    --color-secondary-500: 51 70 105;
+    --color-secondary-600: 71 85 105;
+    --color-secondary-700: 91 100 125;
+    --color-secondary-800: 111 115 145;
+    --color-secondary-900: 131 130 165;
+    
+    --bg-primary: 10 14 39;
+    --bg-secondary: 20 27 45;
+    --text-primary: 255 255 255;
+    --text-secondary: 139 157 195;
+    --border-color: 255 255 255 / 0.1;
+  }
+
+  * {
+    @apply border-gray-200 dark:border-secondary-700;
+  }
+
+  /* Default text color for all elements in light mode */
+  *:not(.dark *) {
+    color: inherit;
+  }
+  
+  body {
+    @apply bg-white dark:bg-[#0B0F1C] text-gray-900 dark:text-white;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Light mode text visibility fixes */
+  html:not(.dark) {
+    color-scheme: light;
+  }
+
+  /* Override white text in light mode that doesn't have dark mode variant */
+  html:not(.dark) .text-white:not([class*="dark:text-"]),
+  html:not(.dark) [class*="text-white"]:not([class*="dark:text-"]) {
+    @apply text-gray-900;
+  }
+
+  /* Fix gray-400 text in light mode (should be darker) */
+  html:not(.dark) .text-gray-400:not([class*="dark:text-"]) {
+    @apply text-gray-600;
+  }
+
+  /* Ensure all text elements have proper color in light mode */
+  html:not(.dark) h1:not([class*="text-"]),
+  html:not(.dark) h2:not([class*="text-"]),
+  html:not(.dark) h3:not([class*="text-"]),
+  html:not(.dark) h4:not([class*="text-"]),
+  html:not(.dark) h5:not([class*="text-"]),
+  html:not(.dark) h6:not([class*="text-"]) {
+    @apply text-gray-900;
+  }
+
+  html:not(.dark) p:not([class*="text-"]),
+  html:not(.dark) span:not([class*="text-"]):not([class*="bg-"]),
+  html:not(.dark) div:not([class*="text-"]):not([class*="bg-"]) {
+    color: inherit;
+  }
+
+  /* Fix input text in light mode */
+  html:not(.dark) input:not([class*="text-"]),
+  html:not(.dark) textarea:not([class*="text-"]),
+  html:not(.dark) select:not([class*="text-"]) {
+    @apply text-gray-900;
+  }
+
+  /* Fix button text in light mode (except gradient buttons which should stay white) */
+  html:not(.dark) button:not([class*="text-"]):not([class*="bg-"]):not([class*="gradient"]) {
+    @apply text-gray-900;
+  }
+
+  /* Fix dark glassmorphism backgrounds in light mode */
+  html:not(.dark) [class*="bg-white/5"]:not([class*="dark:bg-"]) {
+    @apply bg-gray-50;
+  }
+
+  html:not(.dark) [class*="bg-white/10"]:not([class*="dark:bg-"]) {
+    @apply bg-gray-100;
+  }
+
+  /* Fix border colors for light mode */
+  html:not(.dark) [class*="border-white/10"]:not([class*="dark:border-"]) {
+    @apply border-gray-200;
+  }
+
+  html:not(.dark) [class*="border-white/20"]:not([class*="dark:border-"]) {
+    @apply border-gray-300;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100 dark:bg-secondary-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-secondary-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400 dark:bg-secondary-500;
+  }
+
+  /* Shimmer animation for loading skeletons */
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+  }
+
+  /* Fade in animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  /* Pulse glow effect */
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(14, 165, 233, 0.6);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Slow pulse for logo glow */
+  @keyframes pulse-slow {
+    0%, 100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(1.02);
+    }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+
+  /* Horizontal scroll animation for price ticker */
+  @keyframes scroll-horizontal {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-scroll-horizontal {
+    animation: scroll-horizontal 60s linear infinite;
+    display: flex;
+    width: fit-content;
+  }
+
+  .animate-scroll-horizontal:hover {
+    animation-play-state: paused;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-primary-500 text-white;
+  }
+
+  /* Focus styles */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-white dark:ring-offset-secondary-900;
+  }
+}
+
+@layer components {
+  /* Button variants - Theme aware */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-secondary-900 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-800 shadow-lg hover:shadow-xl;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-200 dark:bg-secondary-700 text-gray-900 dark:text-white hover:bg-gray-300 dark:hover:bg-secondary-600 active:bg-gray-400 dark:active:bg-secondary-800 border border-gray-300 dark:border-secondary-600;
+  }
+
+  .btn-success {
+    @apply bg-success-600 text-white hover:bg-success-700 active:bg-success-800 shadow-lg hover:shadow-xl;
+  }
+
+  .btn-danger {
+    @apply bg-danger-600 text-white hover:bg-danger-700 active:bg-danger-800 shadow-lg hover:shadow-xl;
+  }
+
+  .btn-outline {
+    @apply border border-primary-600 text-primary-600 dark:text-primary-400 hover:bg-primary-600 hover:text-white active:bg-primary-700;
+  }
+
+  .btn-ghost {
+    @apply text-gray-700 dark:text-secondary-300 hover:bg-gray-100 dark:hover:bg-secondary-800 hover:text-gray-900 dark:hover:text-white active:bg-gray-200 dark:active:bg-secondary-700;
+  }
+
+  /* Size variants */
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  .btn-md {
+    @apply px-4 py-2 text-sm;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+
+  .btn-xl {
+    @apply px-8 py-4 text-lg;
+  }
+
+  /* Trust Wallet Card styles - Theme aware */
+  .card {
+    @apply bg-gray-50/80 dark:bg-white/5 backdrop-blur-xl border border-gray-200 dark:border-white/10 rounded-2xl;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    background-color: rgba(243, 244, 246, 0.8);
+    border-color: rgba(14, 165, 233, 0.5);
+  }
+
+  .dark .card-hover:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(14, 165, 233, 0.3);
+  }
+
+  .tw-card {
+    @apply bg-gray-50/80 dark:bg-white/5 backdrop-blur-xl border border-gray-200 dark:border-white/10 rounded-2xl;
+  }
+
+  /* Input styles - Theme aware */
+  .input {
+    @apply w-full px-4 py-3 bg-gray-50 dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-2xl text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-[#0EA5E9] transition-colors;
+  }
+
+  .input-error {
+    @apply border-red-500 focus:border-red-500;
+  }
+
+  /* Glass morphism - Theme aware */
+  .glass {
+    @apply bg-gray-50/80 dark:bg-white/5 backdrop-blur-md border border-gray-200 dark:border-white/10;
+  }
+
+  .glass-dark {
+    @apply bg-gray-100/60 dark:bg-black/20 backdrop-blur-md border border-gray-300 dark:border-white/5;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 to-primary-600 bg-clip-text text-transparent;
+  }
+
+  /* Mining animation */
+  .mining-glow {
+    @apply shadow-glow animate-pulse;
+  }
+
+  /* Loading spinner - Theme aware */
+  .spinner {
+    @apply animate-spin rounded-full border-2 border-gray-300 dark:border-secondary-600 border-t-primary-500;
+  }
+
+  /* Status indicators */
+  .status-active {
+    @apply bg-success-500 text-success-50 px-2 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-inactive {
+    @apply bg-secondary-500 text-secondary-50 px-2 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-pending {
+    @apply bg-warning-500 text-warning-50 px-2 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-error {
+    @apply bg-danger-500 text-danger-50 px-2 py-1 rounded-full text-xs font-medium;
+  }
+
+  /* Navigation - Theme aware */
+  .nav-link {
+    @apply flex items-center px-4 py-2 text-gray-600 dark:text-secondary-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-secondary-800 rounded-lg transition-colors;
+  }
+
+  .nav-link-active {
+    @apply bg-primary-600 text-white;
+  }
+
+  /* Metrics cards - Theme aware */
+  .metric-card {
+    @apply card p-6 text-center;
+  }
+
+  .metric-value {
+    @apply text-3xl font-bold text-gray-900 dark:text-white mb-2;
+  }
+
+  .metric-label {
+    @apply text-gray-600 dark:text-secondary-400 text-sm uppercase tracking-wide;
+  }
+
+  /* Progress bars - Theme aware */
+  .progress-bar {
+    @apply w-full bg-gray-200 dark:bg-secondary-700 rounded-full h-2 overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-primary-500 to-primary-600 transition-all duration-300;
+  }
+
+  /* Wallet address - Theme aware */
+  .wallet-address {
+    @apply font-mono text-sm bg-gray-100 dark:bg-secondary-800 px-3 py-2 rounded border border-gray-300 dark:border-secondary-700 break-all text-gray-900 dark:text-white;
+  }
+
+  /* Mining visualization */
+  .mining-container {
+    @apply relative overflow-hidden rounded-xl bg-gradient-to-br from-primary-900/50 to-secondary-900/50 border border-primary-700/50;
+  }
+
+  .mining-particles {
+    @apply absolute inset-0 opacity-30;
+  }
+
+  /* Referral tree - Theme aware */
+  .referral-node {
+    @apply bg-gray-100 dark:bg-secondary-800 border border-gray-300 dark:border-secondary-700 rounded-lg p-4 text-center transition-all hover:border-primary-500 text-gray-900 dark:text-white;
+  }
+
+  .referral-line {
+    @apply border-l-2 border-gray-300 dark:border-secondary-600;
+  }
+
+  /* KYC status */
+  .kyc-pending {
+    @apply text-warning-400 bg-warning-900/20 border border-warning-700/50;
+  }
+
+  .kyc-approved {
+    @apply text-success-400 bg-success-900/20 border border-success-700/50;
+  }
+
+  .kyc-rejected {
+    @apply text-danger-400 bg-danger-900/20 border border-danger-700/50;
+  }
+}
+
+@layer utilities {
+  /* Custom utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Animation delays */
+  .animate-delay-75 {
+    animation-delay: 75ms;
+  }
+
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animate-delay-150 {
+    animation-delay: 150ms;
+  }
+
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animate-delay-500 {
+    animation-delay: 500ms;
+  }
+
+  .animate-delay-700 {
+    animation-delay: 700ms;
+  }
+
+  .animate-delay-1000 {
+    animation-delay: 1000ms;
+  }
+}

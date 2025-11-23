@@ -1,0 +1,194 @@
+# 📌 Replit AI Agent Prompt for Full Frontend (BlockDigit Wallet)
+
+Use this entire prompt in Replit AI Agent to generate the complete **Next.js + React** frontend for the project **BlockDigit Wallet**, fully inspired by **Trust Wallet UI**, with 3D animations, authentication pages, and dashboard pages.
+
+---
+
+# 🚀 **Replit AI Agent Prompt (Copy–Paste & Run)**
+
+Build a complete frontend for a Web3-style wallet application named **BlockDigit**.
+The frontend must be built using the following stack:
+
+* **Next.js (latest)**
+* **React**
+* **TailwindCSS**
+* **Framer Motion** (for smooth animations)
+* **Three.js + @react-three/fiber + @react-three/drei** (for 3D model/scene)
+* **React Hook Form + Zod** (for form validation)
+* **Axios** (for API requests)
+* **Zustand** (for state management)
+
+No backend is needed — only frontend pages, UI, and components.
+All API endpoints should be placeholders which I will connect later.
+
+---
+
+# 🎨 **Design Requirements (Trust Wallet Style)**
+
+* Deep modern gradients (#0B0F1C, #010409)
+* Neon blue glow effects
+* Glassmorphism cards (blur + transparency)
+* Smooth page transitions using Framer Motion
+* Rounded 2xl UI elements
+* Clean crypto-wallet look
+* 3D rotating wallet/coin on homepage
+
+---
+
+# 🧱 **Project Structure**
+
+Create the following pages:
+
+### **Public Pages**
+
+* `/` — Home (3D wallet hero section)
+* `/login`
+* `/signup`
+* `/verify-otp`
+* `/reset-password`
+
+### **Dashboard Pages**
+
+* `/dashboard`
+* `/dashboard/wallet`
+* `/dashboard/tokens`
+* `/dashboard/history`
+* `/dashboard/send`
+* `/dashboard/receive`
+* `/dashboard/settings`
+
+---
+
+# 🧩 **Components to Build**
+
+### **UI Elements**
+
+* `Navbar`
+* `Footer`
+* `GradientButton`
+* `GlassCard`
+* `OTPInput` (6-digit input)
+* `PasswordInput`
+
+### **Wallet Components**
+
+* `WalletBalanceCard`
+* `TokenCard`
+* `TokenList`
+* `TransactionItem`
+* `SendForm`
+* `ReceiveBox`
+
+### **3D Component**
+
+* `ThreeDWallet` → rotating 3D wallet or coin
+
+  * Use `@react-three/fiber`
+  * Soft lighting
+  * Slow auto-rotate
+  * Hover animation
+
+---
+
+# 🔐 **Authentication Flow (Frontend Only)**
+
+Use React Hook Form + Zod to validate forms.
+API endpoints should be placeholders:
+
+```
+POST /api/auth/login
+POST /api/auth/signup
+POST /api/auth/verify-otp
+POST /api/auth/reset
+GET /api/wallet
+GET /api/tokens
+GET /api/history
+```
+
+Store token in localStorage.
+Protect dashboard routes via middleware.
+
+---
+
+# 🖼️ **Homepage Requirements**
+
+Build a premium hero section:
+
+* Big title: "Welcome to BlockDigit"
+* Subtitle: "Your secure multi-asset digital wallet."
+* 3D rotating wallet
+* Gradient CTA buttons
+* Floating neon particles (optional)
+
+---
+
+# 📱 **Dashboard Requirements**
+
+Dashboard must include:
+
+### **Wallet Overview**
+
+* Total balance
+* Recent transactions
+* Quick actions (Send / Receive)
+
+### **Tokens Page**
+
+* Token list with icons
+* Token values
+* Price change indicators
+
+### **History Page**
+
+* Transaction history with filters
+
+### **Send Page**
+
+* Form to input address + amount
+
+### **Receive Page**
+
+* Display generated wallet address (placeholder)
+* QR Code placeholder
+
+### **Settings Page**
+
+* Profile info
+* Security settings (PIN toggle, 2FA toggle)
+
+---
+
+# 🧭 **General Guidelines**
+
+* Use Tailwind utility classes for layout
+* Keep design consistent with Trust Wallet
+* Use Framer Motion transitions for all page loads
+* Make UI responsive for mobile & desktop
+
+---
+
+# 🧡 **Name of the App: BlockDigit**
+
+Use this name everywhere — logos, headings, UI text.
+
+---
+
+# ✅ **Deliverables**
+
+Replit should generate:
+
+* Full Next.js project
+* All pages + components
+* Full UI styling
+* 3D wallet section
+* Authentication UI
+* Dashboard UI
+* Placeholder API integration
+
+This should be a complete frontend ready for backend integration.
+
+---
+
+# 🎯 End of Prompt
+
+Make sure everything matches Trust Wallet design quality but with the branding of **BlockDigit**.
